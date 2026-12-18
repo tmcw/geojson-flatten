@@ -1,8 +1,7 @@
 export default function flatten(gj) {
   switch (gj?.type || null) {
     case "FeatureCollection":
-      gj.features = gj.features.flatMap(flatten);
-      return gj;
+      return { ...gj, features: gj.features.flatMap(flatten) };
     case "Feature":
       if (!gj.geometry) return [gj];
       return flatten(gj.geometry).map((geom) => {
